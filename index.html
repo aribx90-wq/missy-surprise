@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MISSY.exe | Mystery Gifts</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: #713d60;
+    background: linear-gradient(135deg, #ffe5f0, #eee5ff, #fff1e6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.app {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(255,255,255,0.88);
+    border: 1px solid white;
+    border-radius: 28px;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(130,75,110,0.15);
+}
+
+.logo {
+    font-family: Arial, sans-serif;
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: #bd78a2;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #a27691;
+    line-height: 1.7;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+    animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.boxes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.gift {
+    background: #fff0f7;
+    border: 2px solid #f5d1e4;
+    border-radius: 20px;
+    padding: 20px 8px;
+    cursor: pointer;
+    transition: 0.25s;
+    color: #8b5275;
+}
+
+.gift:nth-child(2) {
+    background: #f3edff;
+    border-color: #dfd0fa;
+}
+
+.gift:nth-child(3) {
+    background: #fff5e8;
+    border-color: #f4dfbd;
+}
+
+.gift:hover, .reward:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(150,90,130,0.15);
+}
+
+.gift-icon {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+button {
+    font-family: inherit;
+}
+
+.reward {
+    display: block;
+    width: 100%;
+    padding: 19px;
+    margin: 14px 0;
+    border-radius: 18px;
+    border: 2px solid #f1d5e5;
+    background: #fff5fa;
+    color: #814e70;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.reward:nth-of-type(2) {
+    background: #f6f0ff;
+    border-color: #e4d8fa;
+}
+
+.reward span {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    margin-top: 6px;
+    color: #aa83a0;
+}
+
+.back {
+    background: transparent;
+    border: none;
+    color: #a27691;
+    cursor: pointer;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.content {
+    background: #fff5fa;
+    padding: 25px 18px;
+    border-radius: 20px;
+    margin-top: 20px;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.photo {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 20px;
+    margin-top: 15px;
+    border: 5px solid white;
+    box-shadow: 0 8px 20px #e6c4d8;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.16); }
+}
+
+.small {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #b28ca5;
+    margin-top: 25px;
+}
+
+@media(max-width: 430px) {
+    h1 { font-size: 27px; }
+    .boxes { gap: 7px; }
+    .gift { padding: 15px 5px; }
+    .gift-icon { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="logo">A LITTLE PROJECT BY BIG BABY</div>
+
+    <h1>MISSY.exe 🎀</h1>
+
+    <p class="subtitle">
+        A little collection of surprises,<br>
+        prepared especially for you.
+    </p>
+
+    <!-- WELCOME SCREEN -->
+    <section id="welcome" class="screen active">
+        <div class="content">
+            <div class="heart">💗</div>
+            <h2>Welcome, Missy!</h2>
+            <p>
+                Your mystery gift collection is ready.
+                There are three little boxes waiting for you.
+            </p>
+            <p>Choose one and see what's inside. ✨</p>
+        </div>
+
+        <button class="reward" onclick="showScreen('boxes')">
+            Open my surprises 🎁
+        </button>
+    </section>
+
+    <!-- THREE MYSTERY BOXES -->
+    <section id="boxes" class="screen">
+        <h2>Choose your mystery box</h2>
+        <p class="subtitle">Each box has two little surprises.</p>
+
+        <div class="boxes">
+
+            <button class="gift" onclick="openBox(0)">
+                <span class="gift-icon">🎀</span>
+                Box One
+            </button>
+
+            <button class="gift" onclick="openBox(1)">
+                <span class="gift-icon">💜</span>
+                Box Two
+            </button>
+
+            <button class="gift" onclick="openBox(2)">
+                <span class="gift-icon">🎁</span>
+                Box Three
+            </button>
+
+        </div>
+
+        <p class="small">Choose whichever one catches your attention.</p>
+    </section>
+
+    <!-- SECOND CHOICE -->
+    <section id="choices" class="screen">
+        <h2 id="boxTitle">Your box is open!</h2>
+        <p class="subtitle">Now choose your surprise.</p>
+
+        <button class="reward" onclick="openReward(0)">
+            A ✨
+            <span id="labelA">First surprise</span>
+        </button>
+
+        <button class="reward" onclick="openReward(1)">
+            B 💗
+            <span id="labelB">Second surprise</span>
+        </button>
+
+        <button class="back" onclick="showScreen('boxes')">
+            ← Back to mystery boxes
+        </button>
+    </section>
+
+    <!-- REWARD SCREEN -->
+    <section id="result" class="screen">
+        <h2 id="rewardTitle">Your surprise!</h2>
+        <div id="rewardContent" class="content"></div>
+
+        <button class="reward" onclick="showScreen('boxes')">
+            Explore another box 🎁
+        </button>
+
+        <button class="back" onclick="showScreen('welcome')">
+            Return to welcome screen
+        </button>
+    </section>
+
+    <p class="small">MISSY.exe · SECURITY PACKAGE v4.0</p>
+
+</div>
+
+<script>
+
+// THE SIX REWARDS
+
+const rewards = [
+    [
+        {
+            title: "A little glimpse of Big Baby 📸",
+            content: `
+                <p>Well, you found my picture! 😂</p>
+                <p>Here's the person behind all those messages.</p>
+                <img class="photo" src="arib-photo.jpg"
+                alt="A picture from Big Baby">
+                <p>Hope you like this little surprise. 🤍</p>
+            `
+        },
+        {
+            title: "A little reminder 💌",
+            content: `
+                <div class="heart">💗</div>
+                <p>
+                You don't have to be perfect around me.
+                I appreciate you just as you are.
+                </p>
+                <p>Never forget that, Missy.</p>
+            `
+        }
+    ],
+
+    [
+        {
+            title: "A voice from Big Baby 🎙️",
+            content: `
+                <p>Someone wanted to say something personally...</p>
+                <p>Here's a little voice note for you.</p>
+                <audio controls style="width:100%">
+                    <source src="voice-note.mp3" type="audio/mpeg">
+                    Your browser does not support audio.
+                </audio>
+                <p>Listen whenever you're ready. ❤️</p>
+            `
+        },
+        {
+            title: "Things I appreciate about you 🌷",
+            content: `
+                <p>Here are a few things worth appreciating:</p>
+                <p>🌸 Your honesty.</p>
+                <p>🌸 Your natural way of expressing yourself.</p>
+                <p>🌸 Your little jokes and funny moments.</p>
+                <p>🌸 The way you make ordinary conversations special.</p>
+                <p>And many little things I haven't listed. 🤍</p>
+            `
+        }
+    ],
+
+    [
+        {
+            title: "A little heart animation 💓",
+            content: `
+                <div class="heart">❤️</div>
+                <p>
+                No complicated explanation today.
+                Just a little heart to make you smile.
+                </p>
+                <p>Made especially for Missy. 🎀</p>
+            `
+        },
+        {
+            title: "One last little surprise 🎉",
+            content: `
+                <h2>MISSION COMPLETED!</h2>
+                <p>
+                You've successfully opened one of Big Baby's
+                mystery rewards.
+                </p>
+                <p>
+                Security report: Your happiness is appreciated.
+                </p>
+                <p>Have a lovely day, Missy! 😂❤️</p>
+            `
+        }
+    ]
+];
+
+let selectedBox = 0;
+
+
+// CHANGE SCREENS
+
+function showScreen(screenId) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
+
+}
+
+
+// OPEN A MYSTERY BOX
+
+function openBox(boxNumber) {
+
+    selectedBox = boxNumber;
+
+    document.getElementById("boxTitle").textContent =
+        "Mystery Box " + (boxNumber + 1) + " 🎁";
+
+    const labels = [
+        [
+            "A little glimpse of Big Baby 📸",
+            "A heartfelt reminder 💌"
+        ],
+        [
+            "A voice surprise 🎙️",
+            "Things I appreciate about you 🌷"
+        ],
+        [
+            "A little heart 💓",
+            "A final surprise 🎉"
+        ]
+    ];
+
+    document.getElementById("labelA").textContent =
+        labels[boxNumber][0];
+
+    document.getElementById("labelB").textContent =
+        labels[boxNumber][1];
+
+    showScreen("choices");
+
+}
+
+
+// OPEN THE SELECTED REWARD
+
+function openReward(rewardNumber) {
+
+    const reward = rewards[selectedBox][rewardNumber];
+
+    document.getElementById("rewardTitle").textContent =
+        reward.title;
+
+    document.getElementById("rewardContent").innerHTML =
+        reward.content;
+
+    showScreen("result");
+
+}
+
+</script>
+
+</body>
+</html>
